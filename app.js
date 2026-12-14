@@ -236,7 +236,7 @@
       line.innerHTML =
         '<img src="' + p.image + '" alt="">' +
         '<div class="cart-line-main"><strong>' + p.name + "</strong>" +
-        "<span>مقاس " + item.size + " · " + money(p.price) + "</span></div>";
+        '<span>مقاس <bdi dir="ltr">' + item.size + "</bdi> · " + money(p.price) + "</span></div>";
       var step = document.createElement("div");
       step.className = "stepper";
       var minus = document.createElement("button");
