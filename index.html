@@ -7,7 +7,7 @@
 <meta name="description" content="ملابس جاهزة من المصنع مباشرة. اختار المنتج والمقاس وأكّد طلبك، والتوصيل لحد باب البيت.">
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 
@@ -29,6 +29,8 @@
     <a class="tab" href="track.html">متابعة طلبي</a>
   </div>
 </nav>
+
+<p class="demo-note" id="demoNote">نسخة تجريبية للعرض: الطلب مش بيتبعت للمصنع فعليًا، ورقم الطلب مرجع على الجهاز ده بس.</p>
 
 
 <main>
@@ -66,7 +68,7 @@
     <div class="footer-inner">
       <div>
         <strong id="footName"></strong>
-        <p>الطلب بيتم على الموقع، والمصنع بيوصله إشعار بكل طلب جديد.</p>
+        <p>الطلب بيتم على الموقع، ومتابعة الحالة من صفحة متابعة الطلب.</p>
       </div>
       <div class="footer-links">
         <a href="index.html">المتجر</a>
@@ -74,7 +76,7 @@
         <span class="footer-phone" id="footPhone"></span>
       </div>
     </div>
-    <p class="footer-note">نسخة تجريبية للعرض: الاسم ورقم الواتساب والصور مؤقتة.</p>
+    <p class="footer-note">نسخة تجريبية للعرض: الاسم ورقم الواتساب والصور مؤقتة، وكلهم بيتغيروا من config.js.</p>
   </div>
 </footer>
 
@@ -126,11 +128,12 @@
       <button class="btn btn-plain" type="button" data-close>تمام</button>
     </div>
     <p class="done-note" id="doneWaHint" hidden>لو واتساب مفتحش لوحده، اضغط «افتح واتساب تاني» فوق.</p>
+    <p class="demo-line" id="doneDemo">الرقم ده مرجع على الجهاز ده بس، والطلب مش بيوصل للمصنع في النسخة التجريبية.</p>
   </div>
 </section>
 
-<script src="config.js?v=4"></script>
-<script src="orders-store.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="config.js?v=5"></script>
+<script src="orders-store.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

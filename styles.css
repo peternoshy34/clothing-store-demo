@@ -237,3 +237,8 @@ a.product .btn{pointer-events:none}
 .tab.is-active{color:var(--ink);border-bottom-color:var(--ink);font-weight:500}
 .tab b{font-weight:500;margin-inline-start:5px;font-variant-numeric:tabular-nums}
 @media (min-width:760px){.tabs-inner{gap:32px;height:48px}.tab{font-size:13.5px}}
+
+/* ---------- demo notice ---------- */
+.demo-note{margin:0;padding:8px 20px;background:var(--tile);border-bottom:1px solid var(--line);color:#57534e;font-size:11.5px;line-height:1.75;text-align:center}
+.demo-line{margin:16px 0 0;color:var(--muted);font-size:11.5px;line-height:1.8;text-align:center}
+@media (min-width:760px){.demo-note{font-size:12px}}

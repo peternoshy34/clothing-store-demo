@@ -5,6 +5,11 @@
   var STATUSES = ["تم الاستلام", "قيد التجهيز", "خرج للتوصيل", "تم التسليم"];
   var currency = CFG.currency || "ج.م";
 
+  if (CFG.demoNotice === false) {
+    var noteEl = byId("demoNote");
+    if (noteEl) noteEl.hidden = true;
+  }
+
   function byId(id) {
     return document.getElementById(id);
   }

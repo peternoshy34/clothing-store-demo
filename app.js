@@ -22,6 +22,13 @@
   }
 
   /* ---------- header + footer ---------- */
+  if (CFG.demoNotice === false) {
+    ["demoNote", "doneDemo"].forEach(function (id) {
+      var el = byId(id);
+      if (el) el.hidden = true;
+    });
+  }
+
   byId("brandName").textContent = CFG.factoryName;
   byId("brandTag").textContent = CFG.tagline || "";
   byId("footName").textContent = CFG.factoryName;
