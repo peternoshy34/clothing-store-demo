@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="صورة توضيحية: بنطلون">
+  <rect width="400" height="500" fill="#efe7da"/>
+  <circle cx="200" cy="250" r="150" fill="#ffffff" opacity="0.45"/>
+  <g fill="#3f4657" opacity="0.9">
+    <path d="M150 108 H250 L264 428 H210 L200 246 L190 428 H136 Z" fill="#3f4657" fill-opacity="0.92"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"><path d="M150 150 H250" stroke-width="2"/></g>
+</svg>

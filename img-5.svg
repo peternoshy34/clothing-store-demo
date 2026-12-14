@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="صورة توضيحية: فستان">
+  <rect width="400" height="500" fill="#f0e9df"/>
+  <circle cx="200" cy="250" r="150" fill="#ffffff" opacity="0.45"/>
+  <g fill="#7a5a6b" opacity="0.9">
+    <path d="M170 95 L142 112 L122 170 L152 192 L120 432 H280 L248 192 L278 170 L258 112 L230 95 C222 126 178 126 170 95 Z" fill="#7a5a6b" fill-opacity="0.92"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"><path d="M150 210 H250" stroke-width="2" stroke-dasharray="5 8"/></g>
+</svg>

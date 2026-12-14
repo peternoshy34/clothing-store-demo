@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="صورة توضيحية: جاكيت">
+  <rect width="400" height="500" fill="#e9e4dc"/>
+  <circle cx="200" cy="250" r="150" fill="#ffffff" opacity="0.45"/>
+  <g fill="#6d3f3a" opacity="0.9">
+    <path d="M150 95 L112 112 L82 172 L122 198 L122 428 L278 428 L278 198 L318 172 L288 112 L250 95 C242 128 158 128 150 95 Z" fill="#6d3f3a" fill-opacity="0.92"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"><path d="M200 132 L200 428" stroke-width="2"/><path d="M178 98 L200 160 L222 98" stroke-width="2"/></g>
+</svg>
