@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="صورة توضيحية: طقم رياضي">
-  <rect width="400" height="500" fill="#ece7de"/>
-  <circle cx="200" cy="250" r="150" fill="#ffffff" opacity="0.45"/>
-  <g fill="#45584f" opacity="0.9">
-    <path d="M150 95 L112 112 L82 172 L122 198 L122 424 L278 424 L278 198 L318 172 L288 112 L250 95 C242 128 158 128 150 95 Z" fill="#45584f" fill-opacity="0.92"/>
+  <rect width="400" height="500" fill="#f7f6f3"/>
+  <g fill="none" stroke="#c6c1b8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M150 95 L112 112 L82 172 L122 198 L122 424 L278 424 L278 198 L318 172 L288 112 L250 95 C242 128 158 128 150 95 Z"/>
+    <path d="M120 150 L98 158"/><path d="M280 150 L302 158"/>
   </g>
-  <g fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"><path d="M120 150 L96 160 M120 172 L100 180 M280 150 L304 160 M280 172 L300 180" stroke-width="3" stroke-linecap="round"/></g>
 </svg>
