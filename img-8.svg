@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="صورة توضيحية: قميص">
+  <rect width="400" height="500" fill="#f7f6f3"/>
+  <g transform="translate(200,250) scale(0.72) translate(-200,-250)" fill="none" stroke="#c6c1b8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M148 95 L112 112 L84 174 L124 198 L124 424 L276 424 L276 198 L316 174 L288 112 L252 95 L200 132 Z"/>
+    <path d="M200 132 L200 424" stroke-dasharray="5 7"/><path d="M180 96 L200 132 L220 96"/>
+  </g>
+</svg>

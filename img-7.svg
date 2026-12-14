@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="صورة توضيحية: تيشيرت">
+  <rect width="400" height="500" fill="#f7f6f3"/>
+  <g transform="translate(200,250) scale(0.72) translate(-200,-250)" fill="none" stroke="#c6c1b8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M150 95 L112 112 L82 172 L122 198 L122 424 L278 424 L278 198 L318 172 L288 112 L250 95 C242 128 158 128 150 95 Z"/>
+    
+  </g>
+</svg>

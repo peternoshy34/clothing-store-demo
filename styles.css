@@ -207,3 +207,33 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink)}
 .result-items li span{color:var(--muted);font-size:12.5px}
 .result-meta{margin-top:18px;font-size:12.5px;color:var(--muted)}
 .sample-tag{display:inline-block;margin-top:12px;font-size:11.5px;color:var(--muted);border:1px solid var(--line);padding:3px 10px}
+
+/* ---------- product page ---------- */
+.product-page{padding-top:28px}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;letter-spacing:.04em;color:var(--muted);padding:6px 0}
+.back:hover{color:var(--ink)}
+.back svg{flex:0 0 auto}
+.pp-grid{display:grid;gap:22px;margin-top:18px}
+@media (min-width:820px){.pp-grid{grid-template-columns:1.1fr .9fr;gap:52px;align-items:start;margin-top:26px}}
+.pp-media{background:var(--tile);aspect-ratio:4/5;overflow:hidden}
+.pp-media img{width:100%;height:100%;object-fit:cover}
+.pp-info h1{font-size:26px;font-weight:300;line-height:1.4}
+@media (min-width:820px){.pp-info h1{font-size:34px}}
+.pp-desc{margin:14px 0 0;font-size:14.5px;color:var(--muted);max-width:44ch;line-height:1.85}
+.pp-price{margin:18px 0 0;font-size:16px;font-weight:500;font-variant-numeric:tabular-nums}
+.pp-info .field{margin-top:22px}
+.pp-missing{font-size:15px;color:var(--muted);padding:30px 0}
+.pp-missing a{text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
+/* product cards are links now */
+a.product{color:inherit}
+a.product .btn{pointer-events:none}
+
+/* ---------- top tabs ---------- */
+.tabs{position:sticky;top:64px;z-index:28;background:#fff;border-bottom:1px solid var(--line)}
+.tabs-inner{display:flex;align-items:stretch;gap:14px;height:46px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs-inner::-webkit-scrollbar{display:none}
+.tab{display:inline-flex;align-items:center;white-space:nowrap;font-size:13px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;background:none;padding:0;font-family:inherit}
+.tab:hover{color:var(--ink)}
+.tab.is-active{color:var(--ink);border-bottom-color:var(--ink);font-weight:500}
+.tab b{font-weight:500;margin-inline-start:5px;font-variant-numeric:tabular-nums}
+@media (min-width:760px){.tabs-inner{gap:32px;height:48px}.tab{font-size:13.5px}}

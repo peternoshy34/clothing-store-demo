@@ -17,13 +17,19 @@
       <strong id="brandName">المتجر</strong>
       <small id="brandTag"></small>
     </a>
-    <nav class="nav">
-      <a href="index.html" class="is-active">المتجر</a>
-      <a href="track.html">متابعة الطلب</a>
-    </nav>
-    <button class="cart-btn" id="cartBtn" type="button">السلة <b id="cartCount">0</b></button>
   </div>
 </header>
+
+<nav class="tabs">
+  <div class="wrap tabs-inner">
+    <a class="tab" href="index.html" data-cat="all">كل اللبس</a>
+    <a class="tab" href="index.html?cat=kids" data-cat="kids">لبس أطفال</a>
+    <a class="tab" href="index.html?cat=men" data-cat="men">لبس رجال</a>
+    <button class="tab" id="cartBtn" type="button">سلتي <b id="cartCount">0</b></button>
+    <a class="tab" href="track.html">متابعة طلبي</a>
+  </div>
+</nav>
+
 
 <main>
   <section class="hero wrap">
@@ -73,32 +79,6 @@
 </footer>
 
 <div class="overlay" id="overlay"></div>
-
-<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetName">
-  <div class="sheet-head">
-    <h2 id="sheetName">المنتج</h2>
-    <button class="close" type="button" data-close aria-label="إغلاق">&times;</button>
-  </div>
-  <div class="sheet-media"><img id="sheetImg" src="" alt=""></div>
-  <div class="row"><span class="k">السعر</span><span id="sheetPrice"></span></div>
-  <div class="field">
-    <span class="k">المقاس</span>
-    <div class="chips" id="sheetSizes"></div>
-  </div>
-  <div class="field">
-    <span class="k">الكمية</span>
-    <div class="stepper">
-      <button type="button" id="qtyMinus" aria-label="تقليل الكمية">&minus;</button>
-      <output id="qtyValue">1</output>
-      <button type="button" id="qtyPlus" aria-label="زيادة الكمية">+</button>
-    </div>
-  </div>
-  <div class="sum-row"><span>الإجمالي</span><strong id="sheetTotal"></strong></div>
-  <div class="sheet-actions">
-    <button class="btn btn-solid btn-block" type="button" id="orderNow">اطلب الآن</button>
-    <button class="btn btn-outline btn-block" type="button" id="addToCart">أضف إلى السلة</button>
-  </div>
-</section>
 
 <section class="panel" id="panel" role="dialog" aria-modal="true" aria-label="إتمام الطلب">
   <div class="panel-head">

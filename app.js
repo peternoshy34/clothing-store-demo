@@ -17,9 +17,11 @@
     }
     return null;
   }
+  function waLink(text) {
+    return "https://wa.me/" + CFG.whatsappNumber + "?text=" + encodeURIComponent(text);
+  }
 
   /* ---------- header + footer ---------- */
-  document.title = CFG.factoryName + " — المتجر";
   byId("brandName").textContent = CFG.factoryName;
   byId("brandTag").textContent = CFG.tagline || "";
   byId("footName").textContent = CFG.factoryName;
@@ -27,113 +29,42 @@
   var pretty = raw.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})$/, "+$1 $2 $3 $4");
   byId("footPhone").textContent = pretty === raw ? (raw ? "+" + raw : "") : pretty;
 
-  /* ---------- grid ---------- */
-  var grid = byId("productGrid");
-  CFG.products.forEach(function (p) {
-    var el = document.createElement("article");
-    el.className = "product";
-    el.innerHTML =
-      '<div class="product-media"><img src="' + p.image + '" alt="صورة توضيحية لمنتج ' + p.name + '" loading="lazy" width="400" height="500"></div>' +
-      '<div class="product-body">' +
-        "<h3>" + p.name + "</h3>" +
-        '<p class="product-meta">المقاسات <bdi dir="ltr">' + p.sizes.join(" · ") + "</bdi></p>" +
-        '<p class="product-price">' + money(p.price) + "</p>" +
-        '<button class="btn btn-outline" type="button">اطلب</button>' +
-      "</div>";
-    el.querySelector("button").addEventListener("click", function () {
-      openSheet(p.id);
+  /* ---------- grid (index) ---------- */
+  function setActiveTab(cat) {
+    document.querySelectorAll(".tab[data-cat]").forEach(function (t) {
+      t.classList.toggle("is-active", t.dataset.cat === cat);
     });
-    grid.appendChild(el);
-  });
-  byId("productCount").textContent = CFG.products.length + " قطع";
-
-  /* ---------- panels ---------- */
-  var overlay = byId("overlay");
-  var sheet = byId("sheet");
-  var panel = byId("panel");
-  var views = { cart: byId("viewCart"), form: byId("viewForm"), done: byId("viewDone") };
-
-  function showPanel(el) {
-    sheet.classList.toggle("is-open", el === sheet);
-    panel.classList.toggle("is-open", el === panel);
-    overlay.classList.add("is-open");
-    document.body.classList.add("locked");
-    el.scrollTop = 0;
   }
-  function closeAll() {
-    sheet.classList.remove("is-open");
-    panel.classList.remove("is-open");
-    overlay.classList.remove("is-open");
-    document.body.classList.remove("locked");
-  }
-  function showView(name) {
-    Object.keys(views).forEach(function (k) {
-      views[k].hidden = k !== name;
+
+  if (byId("productGrid")) {
+    document.title = CFG.factoryName + " — المتجر";
+    var cat = new URLSearchParams(location.search).get("cat") || "all";
+    var known = (CFG.categories || []).some(function (c) { return c.id === cat; });
+    if (!known) cat = "all";
+    setActiveTab(cat);
+    var shown = CFG.products.filter(function (p) { return cat === "all" || p.cat === cat; });
+    var grid = byId("productGrid");
+    shown.forEach(function (p) {
+      var el = document.createElement("a");
+      el.className = "product";
+      el.href = "product.html?p=" + encodeURIComponent(p.id);
+      el.innerHTML =
+        '<div class="product-media"><img src="' + p.image + '" alt="صورة توضيحية لمنتج ' + p.name + '" loading="lazy" width="400" height="500"></div>' +
+        '<div class="product-body">' +
+          "<h3>" + p.name + "</h3>" +
+          '<p class="product-meta">المقاسات <bdi dir="ltr">' + p.sizes.join(" · ") + "</bdi></p>" +
+          '<p class="product-price">' + money(p.price) + "</p>" +
+          '<span class="btn btn-outline">اطلب</span>' +
+        "</div>";
+      grid.appendChild(el);
     });
-    byId("panelTitle").textContent = name === "cart" ? "السلة" : name === "form" ? "بيانات التوصيل" : "تأكيد الطلب";
-    showPanel(panel);
+    byId("productCount").textContent = shown.length + " قطع";
   }
-  overlay.addEventListener("click", closeAll);
-  document.querySelectorAll("[data-close]").forEach(function (b) {
-    b.addEventListener("click", closeAll);
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closeAll();
-  });
-
-  /* ---------- single product ---------- */
-  var current = { id: null, size: null, qty: 1 };
-
-  function openSheet(id) {
-    var p = productById(id);
-    if (!p) return;
-    current = { id: p.id, size: p.sizes[0], qty: 1 };
-    byId("sheetName").textContent = p.name;
-    byId("sheetPrice").textContent = money(p.price) + " للقطعة";
-    var img = byId("sheetImg");
-    img.src = p.image;
-    img.alt = "صورة توضيحية لمنتج " + p.name;
-    var box = byId("sheetSizes");
-    box.innerHTML = "";
-    p.sizes.forEach(function (s) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "chip";
-      b.textContent = s;
-      b.dataset.size = s;
-      b.addEventListener("click", function () {
-        current.size = s;
-        refreshSheet();
-      });
-      box.appendChild(b);
-    });
-    refreshSheet();
-    showPanel(sheet);
-  }
-
-  function refreshSheet() {
-    var p = productById(current.id);
-    if (!p) return;
-    byId("sheetSizes").querySelectorAll(".chip").forEach(function (b) {
-      b.setAttribute("aria-pressed", b.dataset.size === current.size ? "true" : "false");
-    });
-    byId("qtyValue").textContent = current.qty;
-    byId("qtyMinus").disabled = current.qty <= 1;
-    byId("qtyPlus").disabled = current.qty >= 20;
-    byId("sheetTotal").textContent = money(p.price * current.qty);
-  }
-  byId("qtyMinus").addEventListener("click", function () {
-    if (current.qty > 1) current.qty -= 1;
-    refreshSheet();
-  });
-  byId("qtyPlus").addEventListener("click", function () {
-    if (current.qty < 20) current.qty += 1;
-    refreshSheet();
-  });
 
   /* ---------- cart ---------- */
   var cart = loadCart();
   var checkout = [];
+  var current = { id: null, size: null, qty: 1 };
 
   function loadCart() {
     try {
@@ -160,23 +91,124 @@
     });
   }
 
-  byId("addToCart").addEventListener("click", function () {
-    var found = null;
-    cart.forEach(function (i) {
-      if (i.id === current.id && i.size === current.size) found = i;
+  /* ---------- product page ---------- */
+  var page = byId("productPage");
+  if (page) {
+    var pid = new URLSearchParams(location.search).get("p");
+    var prod = productById(pid);
+    if (!prod) {
+      byId("ppMissing").hidden = false;
+      byId("ppBody").hidden = true;
+    } else {
+      current = { id: prod.id, size: prod.sizes[0], qty: 1 };
+      document.title = prod.name + " — " + CFG.factoryName;
+      var img = byId("ppImg");
+      img.src = prod.image;
+      img.alt = "صورة توضيحية لمنتج " + prod.name;
+      setActiveTab(prod.cat || "all");
+      byId("ppName").textContent = prod.name;
+      byId("ppDesc").textContent = prod.desc || "";
+      byId("ppPrice").textContent = money(prod.price) + " للقطعة";
+      var box = byId("ppSizes");
+      box.innerHTML = "";
+      prod.sizes.forEach(function (s) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip";
+        b.textContent = s;
+        b.dataset.size = s;
+        b.addEventListener("click", function () {
+          current.size = s;
+          refreshProduct();
+        });
+        box.appendChild(b);
+      });
+      refreshProduct();
+    }
+  }
+
+  function refreshProduct() {
+    var p = productById(current.id);
+    if (!p) return;
+    byId("ppSizes").querySelectorAll(".chip").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.size === current.size ? "true" : "false");
     });
-    if (found) found.qty = Math.min(20, found.qty + current.qty);
-    else cart.push({ id: current.id, size: current.size, qty: current.qty });
-    saveCart();
-    renderCart();
-    showView("cart");
+    byId("qtyValue").textContent = current.qty;
+    byId("qtyMinus").disabled = current.qty <= 1;
+    byId("qtyPlus").disabled = current.qty >= 20;
+    byId("ppTotal").textContent = money(p.price * current.qty);
+  }
+  if (byId("qtyMinus")) {
+    byId("qtyMinus").addEventListener("click", function () {
+      if (current.qty > 1) current.qty -= 1;
+      refreshProduct();
+    });
+    byId("qtyPlus").addEventListener("click", function () {
+      if (current.qty < 20) current.qty += 1;
+      refreshProduct();
+    });
+  }
+
+  /* ---------- panel ---------- */
+  var overlay = byId("overlay");
+  var panel = byId("panel");
+  var views = { cart: byId("viewCart"), form: byId("viewForm"), done: byId("viewDone") };
+
+  function showView(name) {
+    Object.keys(views).forEach(function (k) {
+      views[k].hidden = k !== name;
+    });
+    byId("panelTitle").textContent = name === "cart" ? "السلة" : name === "form" ? "بيانات التوصيل" : "تأكيد الطلب";
+    panel.classList.add("is-open");
+    overlay.classList.add("is-open");
+    document.body.classList.add("locked");
+    panel.scrollTop = 0;
+  }
+  function closePanel() {
+    panel.classList.remove("is-open");
+    overlay.classList.remove("is-open");
+    document.body.classList.remove("locked");
+  }
+  overlay.addEventListener("click", closePanel);
+  document.querySelectorAll("[data-close]").forEach(function (b) {
+    b.addEventListener("click", closePanel);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closePanel();
   });
 
-  byId("orderNow").addEventListener("click", function () {
-    checkout = [{ id: current.id, size: current.size, qty: current.qty }];
-    startCheckout();
-  });
+  /* ---------- order message ---------- */
+  function orderMessage(order) {
+    var lines = [];
+    lines.push("طلب جديد — " + CFG.factoryName);
+    lines.push("رقم الطلب: " + order.orderNumber);
+    var d = new Date(order.createdAt);
+    if (!isNaN(d)) {
+      try {
+        lines.push("التاريخ: " + new Intl.DateTimeFormat("ar-EG", { day: "numeric", month: "long", year: "numeric" }).format(d));
+      } catch (e) {}
+    }
+    lines.push("");
+    lines.push("المنتجات:");
+    order.items.forEach(function (it, i) {
+      lines.push((i + 1) + ") " + it.name);
+      lines.push("   المقاس: " + it.size + " · الكمية: " + it.qty + " · السعر: " + money(it.price) + " · الإجمالي: " + money(it.price * it.qty));
+    });
+    lines.push("");
+    lines.push("الإجمالي: " + money(order.total));
+    lines.push("");
+    lines.push("بيانات العميل:");
+    lines.push("الاسم: " + order.customer.name);
+    lines.push("الموبايل: " + order.customer.phone);
+    lines.push("العنوان: " + order.customer.address);
+    if (order.note) {
+      lines.push("");
+      lines.push("ملاحظات: " + order.note);
+    }
+    return lines.join("\n");
+  }
 
+  /* ---------- cart UI ---------- */
   function renderCart() {
     var list = byId("cartList");
     list.innerHTML = "";
@@ -237,39 +269,25 @@
     byId("cartTotal").textContent = money(totalOf(cart));
   }
 
-  /* ---------- رسالة واتساب للمصنع ---------- */
-  function waLink(text) {
-    return "https://wa.me/" + CFG.whatsappNumber + "?text=" + encodeURIComponent(text);
-  }
-  function orderMessage(order) {
-    var lines = [];
-    lines.push("طلب جديد — " + CFG.factoryName);
-    lines.push("رقم الطلب: " + order.orderNumber);
-    var d = new Date(order.createdAt);
-    if (!isNaN(d)) {
-      try {
-        lines.push("التاريخ: " + new Intl.DateTimeFormat("ar-EG", { day: "numeric", month: "long", year: "numeric" }).format(d));
-      } catch (e) {}
-    }
-    lines.push("");
-    lines.push("المنتجات:");
-    order.items.forEach(function (it, i) {
-      lines.push((i + 1) + ") " + it.name);
-      lines.push("   المقاس: " + it.size + " · الكمية: " + it.qty + " · السعر: " + money(it.price) + " · الإجمالي: " + money(it.price * it.qty));
+  function addCurrentToCart() {
+    if (!current.id) return;
+    var found = null;
+    cart.forEach(function (i) {
+      if (i.id === current.id && i.size === current.size) found = i;
     });
-    lines.push("");
-    lines.push("الإجمالي: " + money(order.total));
-    lines.push("");
-    lines.push("بيانات العميل:");
-    lines.push("الاسم: " + order.customer.name);
-    lines.push("الموبايل: " + order.customer.phone);
-    lines.push("العنوان: " + order.customer.address);
-    if (order.note) {
-      lines.push("");
-      lines.push("ملاحظات: " + order.note);
-    }
-    return lines.join("\n");
+    if (found) found.qty = Math.min(20, found.qty + current.qty);
+    else cart.push({ id: current.id, size: current.size, qty: current.qty });
+    saveCart();
+    renderCart();
+    showView("cart");
   }
+
+  byId("addToCart").addEventListener("click", addCurrentToCart);
+  byId("orderNow").addEventListener("click", function () {
+    if (!current.id) return;
+    checkout = [{ id: current.id, size: current.size, qty: current.qty }];
+    startCheckout();
+  });
 
   /* ---------- checkout ---------- */
   function startCheckout() {
@@ -281,10 +299,7 @@
   }
 
   byId("toForm").addEventListener("click", function () {
-    if (!cart.length) {
-      byId("cartTotal").textContent = money(0);
-      return;
-    }
+    if (!cart.length) return;
     checkout = cart.map(function (i) { return { id: i.id, size: i.size, qty: i.qty }; });
     startCheckout();
   });
@@ -327,7 +342,7 @@
     var waTab = null;
     try {
       waTab = window.open("", "_blank");
-    } catch (e) {
+    } catch (e1) {
       waTab = null;
     }
 

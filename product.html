@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المنتج</title>
+<meta name="description" content="تفاصيل المنتج والمقاسات والطلب.">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <strong id="brandName">المتجر</strong>
+      <small id="brandTag"></small>
+    </a>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap tabs-inner">
+    <a class="tab" href="index.html" data-cat="all">كل اللبس</a>
+    <a class="tab" href="index.html?cat=kids" data-cat="kids">لبس أطفال</a>
+    <a class="tab" href="index.html?cat=men" data-cat="men">لبس رجال</a>
+    <button class="tab" id="cartBtn" type="button">سلتي <b id="cartCount">0</b></button>
+    <a class="tab" href="track.html">متابعة طلبي</a>
+  </div>
+</nav>
+
+
+<main class="wrap product-page" id="productPage">
+  <a class="back" href="index.html">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    كل المنتجات
+  </a>
+
+  <div id="ppBody">
+    <div class="pp-grid">
+      <div class="pp-media"><img id="ppImg" src="" alt=""></div>
+      <div class="pp-info">
+        <h1 id="ppName"></h1>
+        <p class="pp-desc" id="ppDesc"></p>
+        <p class="pp-price" id="ppPrice"></p>
+
+        <div class="field">
+          <span class="k">المقاس</span>
+          <div class="chips" id="ppSizes"></div>
+        </div>
+        <div class="field">
+          <span class="k">الكمية</span>
+          <div class="stepper">
+            <button type="button" id="qtyMinus" aria-label="تقليل الكمية">&minus;</button>
+            <output id="qtyValue">1</output>
+            <button type="button" id="qtyPlus" aria-label="زيادة الكمية">+</button>
+          </div>
+        </div>
+
+        <div class="sum-row"><span>الإجمالي</span><strong id="ppTotal"></strong></div>
+        <div class="panel-actions">
+          <button class="btn btn-solid btn-block" type="button" id="orderNow">اطلب الآن</button>
+          <button class="btn btn-outline btn-block" type="button" id="addToCart">أضف إلى السلة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ppMissing" hidden>
+    <p class="pp-missing">المنتج ده مش موجود. <a href="index.html">ارجع لكل المنتجات</a>.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <strong id="footName"></strong>
+        <p>الطلب بيتم على الموقع، والمصنع بيوصله إشعار بكل طلب جديد.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">المتجر</a>
+        <a href="track.html">متابعة الطلب</a>
+        <span class="footer-phone" id="footPhone"></span>
+      </div>
+    </div>
+    <p class="footer-note">نسخة تجريبية للعرض: الاسم ورقم الواتساب والصور مؤقتة.</p>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<section class="panel" id="panel" role="dialog" aria-modal="true" aria-label="إتمام الطلب">
+  <div class="panel-head">
+    <h2 id="panelTitle">السلة</h2>
+    <button class="close" type="button" data-close aria-label="إغلاق">&times;</button>
+  </div>
+
+  <div class="view" id="viewCart">
+    <div class="cart-list" id="cartList"></div>
+    <div class="sum-row"><span>الإجمالي</span><strong id="cartTotal"></strong></div>
+    <div class="panel-actions">
+      <button class="btn btn-solid btn-block" type="button" id="toForm">إتمام الطلب</button>
+      <button class="btn btn-plain" type="button" data-close>متابعة التسوق</button>
+    </div>
+  </div>
+
+  <div class="view" id="viewForm" hidden>
+    <form id="orderForm" novalidate>
+      <label class="field"><span class="k">الاسم بالكامل</span>
+        <input id="custName" type="text" autocomplete="name"></label>
+      <label class="field"><span class="k">رقم الموبايل</span>
+        <input id="custPhone" type="tel" inputmode="tel" autocomplete="tel"></label>
+      <label class="field"><span class="k">العنوان بالتفصيل</span>
+        <textarea id="custAddress" rows="2" placeholder="الشارع والمنطقة وأقرب علامة"></textarea></label>
+      <label class="field"><span class="k">ملاحظات (اختياري)</span>
+        <textarea id="custNote" rows="2" placeholder="أي تفاصيل تحب تضيفها عن الطلب"></textarea></label>
+      <p class="error" id="formError" role="alert"></p>
+      <div class="sum-row"><span>الإجمالي</span><strong id="formTotal"></strong></div>
+      <div class="panel-actions">
+        <button class="btn btn-solid btn-block" type="submit" id="submitOrder">تأكيد الطلب</button>
+        <button class="btn btn-plain" type="button" id="backToCart">رجوع</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="view" id="viewDone" hidden>
+    <p class="done-label">تم استلام طلبك</p>
+    <p class="done-number" id="doneNumber"></p>
+    <p class="done-note">بنكلمك على الرقم اللي كتبته لتأكيد التوصيل.</p>
+    <ul class="done-items" id="doneItems"></ul>
+    <div class="sum-row"><span>الإجمالي</span><strong id="doneTotal"></strong></div>
+    <div class="panel-actions">
+      <a class="btn btn-solid btn-block" id="doneWa" href="#" target="_blank" rel="noopener">افتح واتساب تاني</a>
+      <a class="btn btn-outline btn-block" id="doneTrack" href="track.html">متابعة الطلب</a>
+      <button class="btn btn-plain" type="button" data-close>تمام</button>
+    </div>
+    <p class="done-note" id="doneWaHint" hidden>لو واتساب مفتحش لوحده، اضغط «افتح واتساب تاني» فوق.</p>
+  </div>
+</section>
+
+<script src="config.js"></script>
+<script src="orders-store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
