@@ -4,6 +4,8 @@
   var CFG = window.STORE_CONFIG || {};
   var CART_KEY = "store-cart-v2";
   var currency = CFG.currency || "ج.م";
+  /* وضع النسخة التجريبية: مفيش أي إرسال للمصنع ولا فتح واتساب */
+  var DEMO = CFG.demoMode !== false;
 
   function money(n) {
     return new Intl.NumberFormat("en-US").format(n) + " " + currency;
@@ -22,11 +24,9 @@
   }
 
   /* ---------- header + footer ---------- */
-  if (CFG.demoNotice === false) {
-    ["demoNote", "doneDemo"].forEach(function (id) {
-      var el = byId(id);
-      if (el) el.hidden = true;
-    });
+  if (!DEMO) {
+    var demoBar = byId("demoNote");
+    if (demoBar) demoBar.hidden = true;
   }
 
   byId("brandName").textContent = CFG.factoryName;
@@ -345,12 +345,15 @@
     btn.disabled = true;
     btn.textContent = "بيتم تأكيد الطلب…";
 
-    /* نفتح تاب واتساب من نفس ضغطة الزرار، قبل أي انتظار، عشان المتصفح ميمنعوش */
+    /* نفتح تاب واتساب من نفس ضغطة الزرار، قبل أي انتظار، عشان المتصفح ميمنعوش.
+       في الوضع التجريبي مفيش أي فتح خالص. */
     var waTab = null;
-    try {
-      waTab = window.open("", "_blank");
-    } catch (e1) {
-      waTab = null;
+    if (!DEMO) {
+      try {
+        waTab = window.open("", "_blank");
+      } catch (e1) {
+        waTab = null;
+      }
     }
 
     var order;
@@ -369,17 +372,31 @@
       return;
     }
 
-    window.notifyOwner(order);
-
-    var link = waLink(orderMessage(order));
-    byId("doneWa").href = link;
-    if (waTab && !waTab.closed) {
-      try {
-        waTab.location.href = link;
-      } catch (e3) {}
+    var waBtn = byId("doneWa");
+    if (DEMO) {
+      /* وضع تجريبي: مفيش واتساب ولا إشعار، والرسالة بتقول إنه مرجع محلي */
+      if (waBtn) {
+        waBtn.hidden = true;
+        waBtn.removeAttribute("href");
+      }
       byId("doneWaHint").hidden = true;
+      byId("doneLabel").textContent = "طلب تجريبي — رقم مرجعي";
+      byId("doneNote").textContent = "الرقم ده مرجع على الجهاز ده بس. الطلب مش بيتبعت للمصنع، ومفيش تأكيد توصيل في النسخة التجريبية.";
     } else {
-      byId("doneWaHint").hidden = false;
+      window.notifyOwner(order);
+      var link = waLink(orderMessage(order));
+      if (waBtn) {
+        waBtn.hidden = false;
+        waBtn.href = link;
+      }
+      if (waTab && !waTab.closed) {
+        try {
+          waTab.location.href = link;
+        } catch (e3) {}
+        byId("doneWaHint").hidden = true;
+      } else {
+        byId("doneWaHint").hidden = false;
+      }
     }
 
     byId("doneNumber").textContent = order.orderNumber;

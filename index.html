@@ -7,7 +7,7 @@
 <meta name="description" content="ملابس جاهزة من المصنع مباشرة. اختار المنتج والمقاس وأكّد طلبك، والتوصيل لحد باب البيت.">
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
@@ -117,9 +117,9 @@
   </div>
 
   <div class="view" id="viewDone" hidden>
-    <p class="done-label">تم استلام طلبك</p>
+    <p class="done-label" id="doneLabel">تم استلام طلبك</p>
     <p class="done-number" id="doneNumber"></p>
-    <p class="done-note">بنكلمك على الرقم اللي كتبته لتأكيد التوصيل.</p>
+    <p class="done-note" id="doneNote">بنكلمك على الرقم اللي كتبته لتأكيد التوصيل.</p>
     <ul class="done-items" id="doneItems"></ul>
     <div class="sum-row"><span>الإجمالي</span><strong id="doneTotal"></strong></div>
     <div class="panel-actions">
@@ -128,12 +128,11 @@
       <button class="btn btn-plain" type="button" data-close>تمام</button>
     </div>
     <p class="done-note" id="doneWaHint" hidden>لو واتساب مفتحش لوحده، اضغط «افتح واتساب تاني» فوق.</p>
-    <p class="demo-line" id="doneDemo">الرقم ده مرجع على الجهاز ده بس، والطلب مش بيوصل للمصنع في النسخة التجريبية.</p>
   </div>
 </section>
 
-<script src="config.js?v=6"></script>
-<script src="orders-store.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="config.js?v=7"></script>
+<script src="orders-store.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
